@@ -106,17 +106,22 @@ Simplified Network diagram:
                                                               └────────────────┘
 In order to make this deployment flow in a logical manner I suggest you deploy the systems out in this order:
 
-1. Database server: You will need it for semaphore and other items to come. 
+1. Database server: You will need it for semaphore and other items to come.
+
        OS: Arch Linux 
        Packages: MariaDB
+
 2. Ansible with semaphore: Will help you deploy all the rest of the servers in the build, but needs a database 
+
        OS: Debian Linux - Semaphore is officially released as an RPM, DEB and for FreeBSD only. Since I want to use my database so I can integrate Ansible with other Infrastructure as code projects, and don't want to use snap or docker, I am running an LXC container dedicated to Ansible. 
        Packages: Ansible
                  Semaphore
+
 3. Webserver: First one built with Ansible, used to test deploy scripts in Semaphore. Good test as this is a simple server. 
        OS: Arch Linux 
        Packages: NginX - This will start by hosting my PXE boot files so I can use HTTP instead of TFTP to make the transfers faster and more reliable. It will host other items as project progresses.
 
 4. PXE Capability: Milestone REACHED! Now we are able to PXE boot our servers and have Ansible finish the deployments. Required all previous servers to be deployed. 
+
        OS: Freebsd 
        Packages: OPNSENSE Firewall - Configs vary depending on your deployment (baremetal vs virtualized, amount of NICs, VLANs needed, etc.) Only providing instructions for PXE portion of the setup, assuming you have a working firewall config.
